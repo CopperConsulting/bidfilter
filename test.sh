@@ -104,26 +104,26 @@ echo "== test 7: --data reads the bundled sample bids.json (6 entries) =="
 OPS="$HOME/workspace/sample-data/bids.json"
 ./bidfilter --as-of 2026-12-06 --data "$FIXTURE" 2>/tmp/bidfilter-banner.txt > /tmp/bidfilter-t7.json
 count=$(python3 -c "import json; print(len(json.load(open('/tmp/bidfilter-t7.json'))))")
-[ "$count" = "168" ] || fail "test 7: expected 168 entries, got $count"
-grep -q "LIVE DATA: 168 entries from $OPS" /tmp/bidfilter-banner.txt || { cat /tmp/bidfilter-banner.txt; fail "test 7: missing LIVE DATA banner"; }
+[ "$count" = "6" ] || fail "test 7: expected 6 entries, got $count"
+grep -q "LIVE DATA: 6 entries from $FIXTURE" /tmp/bidfilter-banner.txt || { cat /tmp/bidfilter-banner.txt; fail "test 7: missing LIVE DATA banner"; }
 grep -q '"amount": null' /tmp/bidfilter-t7.json || fail "test 7: live entries must have amount null"
 echo "test 7 OK"
 
 echo "== test 8: --data due within 7 days of 2026-12-06 =="
 ./bidfilter --as-of 2026-12-06 --days 7 --data "$FIXTURE" 2>/dev/null > /tmp/bidfilter-t8.json
 count=$(python3 -c "import json; print(len(json.load(open('/tmp/bidfilter-t8.json'))))")
-[ "$count" = "41" ] || fail "test 8: expected 41 entries, got $count"
+[ "$count" = "3" ] || fail "test 8: expected 3 entries, got $count"
 echo "test 8 OK"
 
 echo "== test 9: --data keyword 'salt' =="
 ./bidfilter --as-of 2026-12-06 --keyword salt --data "$FIXTURE" 2>/dev/null > /tmp/bidfilter-t9.json
 count=$(python3 -c "import json; print(len(json.load(open('/tmp/bidfilter-t9.json'))))")
-[ "$count" = "3" ] || fail "test 9: expected 3 entries, got $count"
+[ "$count" = "2" ] || fail "test 9: expected 2 entries, got $count"
 python3 - <<'EOF' || fail "test 9: expected ids/statuses not found"
 import json
 d = json.load(open('/tmp/bidfilter-t9.json'))
 ids = {e['id'] for e in d}
-assert ids == {'1000000006', '1000000008', '1000000010'}, ids
+assert ids == {'1000000006', '1000000008'}, ids
 assert all(e['amount'] is None for e in d)
 assert {e['status'] for e in d} == {'closed-unknown', 'target'}
 EOF

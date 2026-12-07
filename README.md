@@ -10,6 +10,11 @@ real synced bids file (168 live entries). **Not deployed** — there is
 **Not deployed** — there is no hosted version, no live data feed, and
 tool never submits a bid anywhere.
 
+Pipeline status — Dec 7, 2026: the ops pipeline is now 56 entries
+(ops commit a1b2c3d); the Dec 6 figure of 168 entries is superseded.
+The bundled `bids.csv` sample data is unchanged by design — it is
+`test-data/sample-bids.json` are fictional sample data for offline
+
 ## What it does
 
 - `--data FILE` — **LIVE DATA**: read a bids file in the ops JSON

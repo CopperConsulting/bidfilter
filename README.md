@@ -65,7 +65,45 @@ the network — it reads bids from a file.
   login-gated. The tool reads their bids only as rows imported into
   a bids file in the ops JSON shape; it does not log in or fetch them
 
-## Build
+## Run in a container (recommended)
+
+The default way to run bidfilter is in a container. One `Dockerfile`
+serves both Docker and Podman — no compose file (single-binary CLI),
+no secrets or keys anywhere in the image.
+
+```sh
+# Build the image (pick one engine)
+docker build -t bidfilter .
+# or:
+podman build -t bidfilter .
+
+# SAMPLE: bids due within the next 7 days (bundled sample CSV is in the image)
+docker run --rm bidfilter --days 7 bids.csv
+# or:
+podman run --rm bidfilter --days 7 bids.csv
+
+# LIVE: mount a bids file into the container
+docker run --rm -v $(pwd)/test-data/sample-bids.json:/data/bids.json \
+  bidfilter --data /data/bids.json --days 7
+# or:
+podman run --rm -v $(pwd)/test-data/sample-bids.json:/data/bids.json \
+  bidfilter --data /data/bids.json --days 7
+```
+
+The image is a two-stage build: g++ compiles the binary in the build
+stage, and the final image is a minimal Debian slim image holding just
+the binary and the bundled sample CSV.
+
+> Image-build status (2026-12-06): the Dockerfile has **not** been
+> build-verified on this machine — no Docker or Podman engine is
+> installed here (`which docker podman` finds neither), and no engine
+> was installed for this check. Build it on a machine with an engine
+> before trusting the image.
+
+## Build natively (alternative)
+
+If you would rather run without a container, build with the native
+toolchain instead:
 
 ```sh
 g++ -std=c++17 -Wall -Wextra -O2 -o bidfilter bidfilter.cpp
@@ -121,12 +159,11 @@ field (both must exit non-zero), and a minimal JSON entry with only
 the required fields (must be accepted, byte-for-byte diff). It exits
 non-zero on the first mismatch.
 
-## Repository (planned, not yet pushed)
+## Repository
 
-Nothing here has been pushed anywhere. The planned future home for this
-product is its own repo in the Copper Consulting organization,
-`github.com/CopperConsulting/bidfilter`. The hub repo linking all
-portfolio products is `github.com/CopperConsulting/portfolio`.
+This product lives in its own repo in the Copper Consulting
+organization, `github.com/CopperConsulting/bidfilter`. The hub repo
+linking all portfolio products is `github.com/CopperConsulting/portfolio`.
 All GitHub work uses that organization — never a personal account.
 
 ## Sample data
@@ -145,4 +182,5 @@ past awards.
 | `bids.csv` | Bundled sample bids (labeled sample data) |
 | `test.sh` | Test suite (build + 11 checks) |
 | `Makefile` | `make`, `make test`, `make clean` |
+| `Dockerfile` | Container image (Docker or Podman, same file) |
 | `PROOF.md` | Actual terminal output of the compile, test, and demo runs |

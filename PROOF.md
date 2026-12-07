@@ -250,3 +250,45 @@ bidfilter: '/tmp/bad.json': expected a string
 A case-insensitive grep for the owner's first and last name over the
 product directory returned no matches; the owner's personal name appears
 nowhere in any file.
+
+## 10. Container sweep — 2026-12-06 (evening)
+
+Standing owner rules applied to this repo:
+
+- **Rule 1 — No Ollama default.** A case-insensitive grep for
+  `ollama`, `11434`, and `localhost` over the whole product tree
+  returned **no matches**. This tool has no AI at all — no model,
+  no API key, no local inference, no network call. Nothing changed
+  on this rule. Audit result: **none**.
+- **Rule 2 — Docker or Podman by default.** Added `Dockerfile`
+  (two-stage: `gcc:13-bookworm` build stage running `make`, minimal
+  `debian:bookworm-slim` final image with the binary and the bundled
+  sample CSV; no secrets or keys in the file or the image).
+  README now documents container build/run first, with both
+  `docker build -t bidfilter .` / `docker run --rm bidfilter
+  --days 7 bids.csv` and the `podman` equivalents, plus a
+  `-v ...:/data/bids.json` live-data mount; native `make` is now
+  the documented alternative. No `compose.yaml` (single-binary CLI).
+
+Re-verification (same evening, after the doc edits):
+
+```text
+$ make clean && make && make test
+g++ -std=c++17 -Wall -Wextra -O2 -o bidfilter bidfilter.cpp
+./test.sh
+== build ==
+build OK
+== test 1: bids due within 7 days of 2026-12-06 ==
+test 1 OK
+... (tests 2–10 OK, same as section 1) ...
+== test 11: minimal JSON (only required fields) is accepted ==
+test 11 OK
+ALL TESTS PASSED
+```
+
+`make` and `make test` both exit 0; all 11 checks pass.
+
+Image-build verification: **NOT verified** — `which docker podman`
+finds no container engine on this machine, and no engine was
+installed. The Dockerfile is unbuilt here; build it on a machine
+with Docker or Podman before trusting the image.

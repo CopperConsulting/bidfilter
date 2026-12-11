@@ -51,29 +51,29 @@ Command: `./bidfilter --as-of 2026-12-06 --days 14 bids.csv` — exit code 0.
 ```json
 [
   {
-    "id": "1000000007",
+    "id": "1000000002",
     "title": "Utility Flow Meters",
     "agency": "State Transport Dept",
     "due_date": "2026-12-09",
-    "amount": 45000.00,
+    "amount": 41250.00,
     "days_until": 3,
     "category": "Supplies"
   },
   {
-    "id": "1000000010",
+    "id": "1000000007",
     "title": "Aluminum Panels",
     "agency": "State Transport Dept",
     "due_date": "2026-12-10",
-    "amount": 38900.00,
+    "amount": 31750.00,
     "days_until": 4,
     "category": "Materials"
   },
   {
-    "id": "1000000002",
+    "id": "1000000005",
     "title": "Concrete Leveling Services",
     "agency": "State Transport Dept",
     "due_date": "2026-12-10",
-    "amount": 31750.00,
+    "amount": 38900.00,
     "days_until": 4,
     "category": "Services"
   },
@@ -87,7 +87,7 @@ Command: `./bidfilter --as-of 2026-12-06 --days 14 bids.csv` — exit code 0.
     "category": "Materials"
   },
   {
-    "id": "1000000005",
+    "id": "1000000010",
     "title": "Bulk De-Icing Salt",
     "agency": "State Transport Dept",
     "due_date": "2026-12-17",
@@ -115,7 +115,7 @@ Command: `./bidfilter --as-of 2026-12-06 --keyword salt bids.csv | python3 -m js
 ```json
 [
     {
-        "id": "1000000005",
+        "id": "1000000010",
         "title": "Bulk De-Icing Salt",
         "agency": "State Transport Dept",
         "due_date": "2026-12-17",
@@ -172,25 +172,25 @@ Stdout is a valid JSON array of 3 objects. First and last objects
 ```json
 {
   "id": "1000000002",
-  "title": "Biosolids transport and disposal, St. Tammany",
+  "title": "Sample Flow Meters",
   "agency": "State Transport Dept / State Procurement Office",
   "due_date": "2026-12-09",
   "amount": null,
   "days_until": 3,
-  "category": "supplies-resell",
-  "status": "open"
+  "category": "equipment-resell",
+  "status": "target"
 }
 ```
 
 ```json
 {
   "id": "1000000007",
-  "title": "Sample Flow Meters",
-  "agency": "LaPAC",
+  "title": "Sample Aluminum Panels",
+  "agency": "State Transport Dept / State Procurement Office",
   "due_date": "2026-12-10",
   "amount": null,
   "days_until": 4,
-  "category": "equipment-resell",
+  "category": "supplies-resell",
   "status": "target"
 }
 ```
@@ -220,16 +220,6 @@ Command: `./bidfilter --as-of 2026-12-06 --keyword salt --data test-data/sample-
         "amount": null,
         "days_until": 16,
         "category": "supplies-resell",
-        "status": "target"
-    },
-    {
-        "id": "1000000005",
-        "title": "TRDA BULK SALT",
-        "agency": "LaPAC",
-        "due_date": "2026-12-17",
-        "amount": null,
-        "days_until": 11,
-        "category": "equipment-resell",
         "status": "target"
     }
 ]

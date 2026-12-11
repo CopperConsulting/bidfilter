@@ -6,14 +6,13 @@ the matching ones as a JSON array on stdout — ready to pipe into other
 tools. Business tool first, portfolio piece second.
 
 Status: built and tested locally on 2026-12-06, and proven against
-real synced bids file (168 live entries). **Not deployed** — there is
+bundled sample data (8 sample CSV rows plus 6 sample JSON entries).
 **Not deployed** — there is no hosted version, no live data feed, and
-tool never submits a bid anywhere.
+no claim of past use. The tool never submits a bid anywhere.
 
-Pipeline status — Dec 7, 2026: the ops pipeline is now 56 entries
-(ops commit a1b2c3d); the Dec 6 figure of 168 entries is superseded.
-The bundled `bids.csv` sample data is unchanged by design — it is
+Sample data — Dec 10, 2026: the bundled `bids.csv` and
 `test-data/sample-bids.json` are fictional sample data for offline
+demo and testing only. No real bids, suppliers, prices, or dates.
 
 ## What it does
 
@@ -39,11 +38,11 @@ The bundled `bids.csv` sample data is unchanged by design — it is
 ```json
 [
   {
-    "id": "1000000007",
+    "id": "1000000002",
     "title": "Utility Flow Meters",
     "agency": "State Transport Dept",
     "due_date": "2026-12-09",
-    "amount": 45000.00,
+    "amount": 41250.00,
     "days_until": 3,
     "category": "Supplies"
   }
@@ -66,9 +65,11 @@ the network — it reads bids from a file.
 
 - **LaPAC** — public, no login. LaPAC listings can be imported into
   a bids file in the ops JSON shape, so `--data` on that file is
+  live-capable for LaPAC.
 - **BidNet Direct, BidExpress, Source Louisiana / SupplierOne** —
   login-gated. The tool reads their bids only as rows imported into
   a bids file in the ops JSON shape; it does not log in or fetch them
+  directly.
 
 ## Run in a container (recommended)
 
@@ -185,6 +186,7 @@ past awards.
 | --- | --- |
 | `bidfilter.cpp` | The tool (single C++17 source file) |
 | `bids.csv` | Bundled sample bids (labeled sample data) |
+| `test-data/sample-bids.json` | Bundled sample bids in the ops JSON shape (for `--data` demos and tests) |
 | `test.sh` | Test suite (build + 11 checks) |
 | `Makefile` | `make`, `make test`, `make clean` |
 | `Dockerfile` | Container image (Docker or Podman, same file) |

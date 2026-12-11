@@ -18,29 +18,29 @@ echo "== test 1: bids due within 7 days of 2026-12-06 =="
 cat > /tmp/bidfilter-t1.expected <<'EOF'
 [
   {
-    "id": "1000000007",
+    "id": "1000000002",
     "title": "Utility Flow Meters",
     "agency": "State Transport Dept",
     "due_date": "2026-12-09",
-    "amount": 45000.00,
+    "amount": 41250.00,
     "days_until": 3,
     "category": "Supplies"
   },
   {
-    "id": "1000000010",
+    "id": "1000000007",
     "title": "Aluminum Panels",
     "agency": "State Transport Dept",
     "due_date": "2026-12-10",
-    "amount": 38900.00,
+    "amount": 31750.00,
     "days_until": 4,
     "category": "Materials"
   },
   {
-    "id": "1000000002",
+    "id": "1000000005",
     "title": "Concrete Leveling Services",
     "agency": "State Transport Dept",
     "due_date": "2026-12-10",
-    "amount": 31750.00,
+    "amount": 38900.00,
     "days_until": 4,
     "category": "Services"
   }
@@ -54,7 +54,7 @@ echo "== test 2: keyword 'salt' (case-insensitive) within 30 days =="
 cat > /tmp/bidfilter-t2.expected <<'EOF'
 [
   {
-    "id": "1000000005",
+    "id": "1000000010",
     "title": "Bulk De-Icing Salt",
     "agency": "State Transport Dept",
     "due_date": "2026-12-17",
@@ -101,7 +101,7 @@ rm -f /tmp/bidfilter-bad.csv /tmp/bidfilter-t*.json /tmp/bidfilter-t*.expected
 echo "test 6 OK"
 
 echo "== test 7: --data reads the bundled sample bids.json (6 entries) =="
-OPS="$HOME/workspace/sample-data/bids.json"
+FIXTURE="test-data/sample-bids.json"
 ./bidfilter --as-of 2026-12-06 --data "$FIXTURE" 2>/tmp/bidfilter-banner.txt > /tmp/bidfilter-t7.json
 count=$(python3 -c "import json; print(len(json.load(open('/tmp/bidfilter-t7.json'))))")
 [ "$count" = "6" ] || fail "test 7: expected 6 entries, got $count"

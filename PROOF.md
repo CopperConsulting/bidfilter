@@ -2,7 +2,7 @@
 
 Actual terminal output from the build, test, and demo runs.
 Run on 2026-12-06, g++ 13.3.0, Ubuntu 24.04. All commands run from
-`~/workspace/portfolio/cpp/`.
+this repository.
 
 ## 1. Test suite (build + 11 checks)
 

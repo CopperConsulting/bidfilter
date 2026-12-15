@@ -3,7 +3,7 @@
 A command-line tool by **Copper Consulting Agency** (Baton Rouge, LA)
 for the real day-to-day bidding workflow: read a bids file and print
 the matching ones as a JSON array on stdout — ready to pipe into other
-tools. Business tool first, portfolio piece second.
+tools. A business tool.
 
 Status: built and tested locally on 2026-12-06, and proven against
 bundled sample data (8 sample CSV rows plus 6 sample JSON entries).
@@ -13,6 +13,15 @@ no claim of past use. The tool never submits a bid anywhere.
 Sample data — Dec 10, 2026: the bundled `bids.csv` and
 `test-data/sample-bids.json` are fictional sample data for offline
 demo and testing only. No real bids, suppliers, prices, or dates.
+
+## Business objective
+
+Built for **Copper Consulting Agency**, a prime-and-subcontractor
+(middleman) operation: win small public contracts and bids as prime, then
+subcontract delivery. The tool supports finding, screening, and tracking
+contracts and bids at **zero capital** — zero-cost entry only, with no bid
+bond, deposit, paid registration, or insurance purchase required to pursue
+an opportunity. It never submits a bid.
 
 ## What it does
 
@@ -168,8 +177,8 @@ non-zero on the first mismatch.
 ## Repository
 
 This product lives in its own repo in the Copper Consulting
-organization, `github.com/CopperConsulting/bidfilter`. The hub repo
-linking all portfolio products is `github.com/CopperConsulting/portfolio`.
+organization, `github.com/CopperConsulting/bidfilter`, part of the
+Copper Consulting Agency bid-tool suite.
 All GitHub work uses that organization — never a personal account.
 
 ## Sample data

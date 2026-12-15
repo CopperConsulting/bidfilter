@@ -6,7 +6,7 @@
 // JSON array on stdout, using only the C++ standard library (no
 // external dependencies, no network) — ready to pipe into other tools.
 //
-// Two data modes (business tool first, portfolio piece second):
+// Two data modes (business tool):
 //   --data <bids.json>  LIVE DATA: reads the synced bids file in the
 //                       ops JSON shape (a flat array of objects with
 //                       id, title, agency, due (RFC3339), kind,
